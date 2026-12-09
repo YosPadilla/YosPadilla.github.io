@@ -1,0 +1,15 @@
+{
+  "_descripcion": "Ejemplo ilustrativo construido para la documentación. No es una exportación de SharePoint.",
+  "guia": "DEMO-PORTAFOLIO-001",
+  "id_interno": 1,
+  "proveedor": "Proveedor de demostración",
+  "comprador_asignado": "Usuario de demostración",
+  "estado_carga": "Documentos cargados",
+  "estatus": "Registrado",
+  "documentos": [
+    "DEMO-PORTAFOLIO-001_INVOICE.pdf",
+    "DEMO-PORTAFOLIO-001_PO.pdf",
+    "DEMO-PORTAFOLIO-001_PL.pdf"
+  ],
+  "notas": "Las referencias de factura, PO y PL y los adjuntos tienen propósitos diferentes."
+}

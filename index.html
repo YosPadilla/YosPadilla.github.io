@@ -178,6 +178,43 @@
 
   <div class="projectsStack">
 
+    <!-- Proyecto principal: residencia profesional y titulación -->
+    <article class="projectCard" data-project data-title="mlandsE - Compras, guías y trazabilidad" data-cats="automation bi db" data-images="projects/mlandsE/media/expediente-demo.webp,projects/mlandsE/media/indicadores.webp,projects/mlandsE/media/excel-filtrado.webp">
+      <div class="projMedia">
+        <div class="projCarousel">
+          <img class="projImg" src="projects/mlandsE/media/expediente-demo.webp" alt="Consulta del expediente sintético de mlandsE" />
+          <button class="projArrow projArrow--prev" type="button" aria-label="Imagen anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18 9 12l6-6" /></svg></button>
+          <button class="projArrow projArrow--next" type="button" aria-label="Imagen siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6" /></svg></button>
+          <div class="projHUD"><span class="projBadge">Residencia y titulación</span><span class="projCount">1 / 3</span></div>
+          <div class="projDots" aria-label="Indicadores de imagen"></div>
+        </div>
+      </div>
+      <div class="projInfo">
+        <div class="projTop">
+          <h3 class="projTitle">mlandsE - Compras, guías y trazabilidad</h3>
+          <div class="projActions">
+            <a class="miniBtn" href="https://github.com/YosPadilla/YosPadilla.github.io/tree/main/projects/mlandsE" target="_blank" rel="noreferrer">GitHub</a>
+            <a class="miniBtn miniBtn--ghost" href="projects/mlandsE/media/mlandsE-demo.mp4" target="_blank" rel="noreferrer">Video 4:52</a>
+          </div>
+        </div>
+        <p class="projDesc">Mi proyecto de residencia profesional y titulación: una solución en Microsoft Power Platform para relacionar compras, guías, documentos y responsables en un mismo expediente.</p>
+        <div class="projTags"><span class="tag tag--data">Power Apps y Power Fx</span><span class="tag tag--sql">SharePoint</span><span class="tag tag--py">Power Automate</span><span class="tag tag--ui">Power BI y Excel</span></div>
+        <div class="kpiRow" aria-label="Alcance documentado del proyecto">
+          <div class="kpi"><div class="kpi__label">Perfiles funcionales</div><div class="kpi__value">4 perfiles</div><div class="kpi__hint">Administración, supervisión, compra y consulta</div></div>
+          <div class="kpi"><div class="kpi__label">Requisitos</div><div class="kpi__value">7 requisitos</div><div class="kpi__hint">Registro, documentación, asignación y seguimiento</div></div>
+          <div class="kpi"><div class="kpi__label">Control documental</div><div class="kpi__value">3 familias</div><div class="kpi__hint">Factura, orden de compra y lista de empaque</div></div>
+        </div>
+        <button class="caseBtn" type="button" aria-expanded="false"><span>Caso de estudio</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg></button>
+        <div class="casePanel" hidden><div class="caseGrid">
+          <div class="caseBlock"><h4>Problema</h4><p>Documentos distribuidos entre mensajes y correos, guías sin comprador identificado y seguimiento manual. El expediente mantiene la misma identidad desde el prerregistro hasta la consulta de sus reportes.</p></div>
+          <div class="caseBlock"><h4>Mi aportación</h4><ul><li>Análisis de requisitos y reglas de negocio.</li><li>Diseño de datos, interfaz y fórmulas Power Fx.</li><li>Integración de avisos, exportación e indicadores.</li><li>Pruebas, riesgos y manual de usuario.</li></ul></div>
+          <div class="caseBlock"><h4>Evidencia</h4><p>El video recorre un expediente sintético, recupera sus documentos y lo consulta en Power BI y Excel. La memoria distingue ejecución, revisión visual y pruebas pendientes.</p></div>
+          <div class="caseBlock"><h4>Decisiones de ingeniería</h4><ul><li>Separar estado documental y avance operativo.</li><li>Asignar y completar sobre el mismo ID.</li><li>Tratar fallas posteriores al guardado.</li><li>Reconocer límites de permisos, volumen y concurrencia.</li></ul></div>
+        </div></div>
+      </div>
+    </article>
+
+
     <!-- ========== PROYECTO 1 ========== -->
     <article class="projectCard"
       data-project
@@ -933,3 +970,4 @@
 <div id="toast" class="toast" aria-live="polite" aria-atomic="true"></div>
 </body>
 </html>
+
