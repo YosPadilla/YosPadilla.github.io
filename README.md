@@ -1,19 +1,7 @@
-# Yoshio González · Portafolio profesional
+# Yoshio González · Portafolio
 
-Sitio estático para presentar experiencia en datos, automatización y operaciones industriales.
+Portafolio estático con diseño oscuro, galerías, filtros y casos de estudio desplegables. Perfil actualizado con experiencia en ML&S, SAP, auditoría y Power BI.
 
-- `index.html`: perfil, proyectos públicos y contexto profesional.
-- `styles.css`: diseño adaptable y versión imprimible.
-- `script.js`: navegación y ejercicio de producción con seis registros sintéticos.
+Las demos públicas usan datos sintéticos. Los proyectos empresariales se describen sin publicar sus datos.
 
-El ejercicio calcula cumplimiento ponderado por unidades planeadas, filtra por semana y modelo y muestra una consulta equivalente en Oracle SQL. No se conecta a una base de datos ni representa un dashboard Power BI en ejecución.
-
-Los proyectos empresariales se describen sin publicar sus datos. Las reconstrucciones públicas de SAP y auditoría se identifican como demostraciones sintéticas.
-
-## Verificación
-
-`node --check script.js`
-
-Servir la carpeta con un servidor estático. No requiere dependencias ni compilación. El botón «Guardar perfil como PDF» abre el diálogo de impresión con un estilo específico.
-
-Publicación prevista: https://yospadilla.github.io/
+No requiere compilación. Verificación JavaScript: `node --check script.js`.
