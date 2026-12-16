@@ -284,6 +284,35 @@
     });
   });
 
+
+  // Project videos are loaded only when the visitor chooses to play.
+  const projectVideos = [...document.querySelectorAll('.project-video')];
+  document.querySelectorAll('[data-play-video]').forEach(button => {
+    button.addEventListener('click', async () => {
+      const video = document.getElementById(button.dataset.playVideo);
+      if (!video) return;
+      try { await video.play(); }
+      catch { video.controls = true; video.closest('.project-video-media').querySelector('.project-video-error').hidden = false; }
+    });
+  });
+  projectVideos.forEach(video => {
+    const media = video.closest('.project-video-media');
+    const playButton = media.querySelector('.project-play');
+    video.addEventListener('play', () => {
+      playButton.hidden = true;
+      media.querySelector('.project-video-error').hidden = true;
+      projectVideos.forEach(other => { if (other !== video) other.pause(); });
+    });
+    video.addEventListener('ended', () => {
+      playButton.hidden = false;
+      playButton.querySelector('strong').textContent = 'Volver a reproducir';
+    });
+    video.addEventListener('error', () => {
+      playButton.hidden = true;
+      media.querySelector('.project-video-error').hidden = false;
+    });
+  });
+
   // ===== SCROLLSPY (Nav activo) =====
   const navLinks = Array.from(document.querySelectorAll('.nav a[href^="#"]'));
   const mobileLinks = Array.from(document.querySelectorAll('#mobileNav a[href^="#"]'));
