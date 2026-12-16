@@ -1291,7 +1291,7 @@ body {
 @media(max-width:900px){.bi-workspace{grid-template-columns:1fr;gap:24px}.bi-selector{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.bi-tab{height:100%;padding:14px 10px;font-size:12px}.bi-tab>span:last-child{display:none}.bi-context{gap:18px}}
 @media(max-width:580px){.bi-selector{grid-template-columns:repeat(2,minmax(0,1fr))}.bi-context,.academic-list{grid-template-columns:1fr}.bi-panel__heading{flex-direction:column}.bi-sample{align-self:flex-start}.bi-views{gap:8px}.bi-view{padding:10px}.bi-zoom span{font-size:10px}.bi-tab__number{display:none}}
 @media(prefers-reduced-motion:reduce){.bi-panel{animation:none}.bi-tab{transition:none}}
-.projectCard--flagship .projMedia a{display:flex;height:100%;min-height:320px;align-items:center;background:#071522}.projectCard--flagship .projImg{height:auto;object-fit:contain;cursor:pointer}.projectCard--flagship .projActions{justify-content:flex-start}
+.projectCard--flagship .projMedia > a{display:flex;height:100%;min-height:320px;align-items:center;background:#071522}.projectCard--flagship .projImg{height:auto;object-fit:contain;cursor:pointer}.projectCard--flagship .projActions{justify-content:flex-start}
 @media(min-width:901px) and (max-width:1100px){.nav__link{padding:8px;font-size:12px}.brand__text{font-size:13px}.topbar__inner{padding:10px 14px}}
 
 /* Experience and CV links */
