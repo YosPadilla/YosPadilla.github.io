@@ -6,7 +6,7 @@
   --text: rgba(255,255,255,.92);
   --muted: rgba(255,255,255,.64);
 
-  --accent: #0a6ed1; /* Guindo Institucional */
+  --accent: #0a6ed1; /* Azul de la identidad visual */
   --accentSoft: rgba(10,110,209,.16);
   --accentGlow: rgba(10,110,209,.22);
 
@@ -1275,33 +1275,21 @@ body {
 .hero__actions .btn--ghost { border-color: var(--portfolio-line); background: #071522; }
 .bi-section { scroll-margin-top: 6rem; }
 .bi-section .section__subtitle { max-width: 68ch; }
-.bi-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 30px; }
-.bi-card {
-  min-width: 0;
-  overflow: hidden;
-  border: 1px solid var(--portfolio-line);
-  border-radius: 16px;
-  background: linear-gradient(145deg, #071522, #071b2c);
-  transition: border-color .25s ease, box-shadow .25s ease, transform .25s ease;
-}
-.bi-card:hover, .bi-card:focus-within {
-  transform: translateY(-4px);
-  border-color: #4b9cce;
-  box-shadow: 0 15px 40px rgba(0, 0, 0, .28);
-}
-.bi-cover { display: block; padding: 12px 12px 0; }
-.bi-cover img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; border-radius: 8px; background: #020914; }
-.bi-copy { padding: 22px; }
-.bi-eyebrow { margin: 0 0 8px; color: var(--portfolio-cyan); font: 700 .72rem Inter, system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase; }
-.bi-copy h3 { font: 600 clamp(1.8rem, 3vw, 2.55rem)/1 var(--portfolio-serif); margin: 0 0 12px; }
-.bi-copy > p:not(.bi-eyebrow) { color: #b8c8d5; margin: 0 0 16px; }
-.bi-link, .bi-gallery a { color: var(--portfolio-cyan); text-underline-offset: 4px; }
-.bi-gallery { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--portfolio-line); }
-.bi-gallery summary { cursor: pointer; color: #c8dcea; }
-.bi-gallery ul { margin: 8px 0 0; padding-left: 20px; line-height: 1.8; }
-.bi-section :focus-visible { outline: 2px solid var(--portfolio-cyan); outline-offset: 4px; }
-@media (max-width: 680px) { .bi-grid { grid-template-columns: 1fr; } }
-@media (prefers-reduced-motion: reduce) {
-  .bi-card { transition: none; }
-  .bi-card:hover, .bi-card:focus-within { transform: none; }
-}
+/* One workspace for all six BI cases. */
+.bi-workspace{display:grid;grid-template-columns:245px minmax(0,1fr);gap:32px;margin-top:32px;align-items:start}
+.bi-selector{display:flex;flex-direction:column;border-top:1px solid var(--portfolio-line)}
+.bi-tab{display:flex;align-items:center;gap:14px;text-align:left;width:100%;padding:18px 12px;background:transparent;border:0;border-bottom:1px solid var(--portfolio-line);color:#b8c8d5;font:500 14px/1.4 Inter,sans-serif;cursor:pointer;transition:background .2s,color .2s}
+.bi-tab>span:nth-child(2){flex:1}.bi-tab small{display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px;color:#7f9bb1}.bi-tab__number{font:400 12px monospace;color:#7295ae}
+.bi-tab[aria-selected=true]{background:#0b2740;color:#fff;box-shadow:inset 3px 0 #38bdf8}.bi-tab:hover{background:#0a1d2e;color:white}
+.bi-stage,.bi-panel{min-width:0}.bi-panel[hidden]{display:none}.bi-panel{animation:biAppear .25s ease}.bi-panel__heading{display:flex;align-items:start;justify-content:space-between;gap:12px}.bi-eyebrow{margin:0 0 8px;color:var(--portfolio-cyan);font:600 11px Inter,sans-serif;letter-spacing:.13em;text-transform:uppercase}
+.bi-panel h3{font:600 clamp(1.8rem,3vw,2.65rem)/1.1 var(--portfolio-serif);margin:0}.bi-sample{font:500 10px Inter,sans-serif;white-space:nowrap;color:#8eb6d2;padding:6px 9px;border:1px solid var(--portfolio-line);border-radius:4px}.bi-question{color:#b8c8d5;margin:14px 0 22px;line-height:1.6}
+.bi-screen{border:1px solid var(--portfolio-line);background:#06111e;padding:8px}.bi-zoom{display:block;position:relative;background:transparent;border:0;padding:0;width:100%;color:white;cursor:zoom-in}.bi-zoom img{width:100%;display:block;aspect-ratio:16/9;object-fit:contain;background:#071522}.bi-zoom span{position:absolute;bottom:8px;right:8px;background:#020914e8;padding:7px 10px;font:500 11px Inter,sans-serif;border-radius:4px}
+.bi-views{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}.bi-view{border:1px solid var(--portfolio-line);background:transparent;color:#a4bdd0;padding:8px 11px;font:500 11px Inter,sans-serif;cursor:pointer;border-radius:4px}.bi-view:hover,.bi-view.is-active{background:#0c304c;border-color:#3597c7;color:#effaff}.bi-caption{font-size:11px;color:#7f9bb1;min-height:16px;margin:10px 0 0}
+.bi-context{display:grid;grid-template-columns:1.3fr 1fr;gap:25px;border-top:1px solid var(--portfolio-line);margin-top:22px;padding-top:20px}.bi-context h4{margin:0 0 8px;font:600 11px Inter,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:#f5f8fb}.bi-context p,.bi-note{font-size:13px;line-height:1.75;color:#a8bdcd;margin:0}.bi-resources{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}.bi-resources a{font-size:12px;color:var(--portfolio-cyan);text-underline-offset:4px}.bi-note{margin-top:28px;border-top:1px solid var(--portfolio-line);padding-top:18px;max-width:90ch}
+.bi-section :focus-visible{outline:2px solid var(--portfolio-cyan);outline-offset:4px}.projectCard--flagship{border-color:#246b98}.projectCard--flagship .projActions{margin-top:16px;flex-wrap:wrap}.academic-list{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:26px}.academic-list article{border-top:1px solid var(--portfolio-line);padding-top:22px}.academic-list h3{font:600 26px var(--portfolio-serif);margin:8px 0 14px}.academic-list p{line-height:1.7}.timeline__content p{max-width:80ch}
+@keyframes biAppear{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media(max-width:900px){.bi-workspace{grid-template-columns:1fr;gap:24px}.bi-selector{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.bi-tab{height:100%;padding:14px 10px;font-size:12px}.bi-tab>span:last-child{display:none}.bi-context{gap:18px}}
+@media(max-width:580px){.bi-selector{grid-template-columns:repeat(2,minmax(0,1fr))}.bi-context,.academic-list{grid-template-columns:1fr}.bi-panel__heading{flex-direction:column}.bi-sample{align-self:flex-start}.bi-views{gap:8px}.bi-view{padding:10px}.bi-zoom span{font-size:10px}.bi-tab__number{display:none}}
+@media(prefers-reduced-motion:reduce){.bi-panel{animation:none}.bi-tab{transition:none}}
+.projectCard--flagship .projMedia a{display:flex;height:100%;min-height:320px;align-items:center;background:#071522}.projectCard--flagship .projImg{height:auto;object-fit:contain;cursor:pointer}.projectCard--flagship .projActions{justify-content:flex-start}
+@media(min-width:901px) and (max-width:1100px){.nav__link{padding:8px;font-size:12px}.brand__text{font-size:13px}.topbar__inner{padding:10px 14px}}
