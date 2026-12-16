@@ -239,6 +239,51 @@
     render();
   });
 
+
+  // Power BI case navigation and image views.
+  const biTabs = [...document.querySelectorAll('[data-bi-tab]')];
+  const biPanels = [...document.querySelectorAll('[data-bi-panel]')];
+  const selectBiCase = (tab, focus = false) => {
+    biTabs.forEach(item => {
+      const selected = item === tab;
+      item.setAttribute('aria-selected', String(selected));
+      item.tabIndex = selected ? 0 : -1;
+    });
+    biPanels.forEach(panel => { panel.hidden = panel.dataset.biPanel !== tab.dataset.biTab; });
+    if (focus) tab.focus();
+  };
+  biTabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => selectBiCase(tab));
+    tab.addEventListener('keydown', event => {
+      let next;
+      if (event.key === 'ArrowDown' || event.key === 'ArrowRight') next = (index + 1) % biTabs.length;
+      if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') next = (index - 1 + biTabs.length) % biTabs.length;
+      if (event.key === 'Home') next = 0;
+      if (event.key === 'End') next = biTabs.length - 1;
+      if (next !== undefined) { event.preventDefault(); selectBiCase(biTabs[next], true); }
+    });
+  });
+  if (biTabs.length) selectBiCase(biTabs[0]);
+  biPanels.forEach(panel => {
+    const views = [...panel.querySelectorAll('.bi-view')];
+    const image = panel.querySelector('.bi-screen img');
+    const caption = panel.querySelector('.bi-caption');
+    views.forEach(view => view.addEventListener('click', () => {
+      image.src = view.dataset.src;
+      image.alt = view.dataset.caption;
+      caption.textContent = view.dataset.caption;
+      views.forEach(item => {
+        item.classList.toggle('is-active', item === view);
+        item.setAttribute('aria-pressed', String(item === view));
+      });
+    }));
+    panel.querySelector('.bi-zoom')?.addEventListener('click', () => {
+      const images = views.map(view => view.dataset.src);
+      const index = Math.max(0, images.indexOf(image.getAttribute('src')));
+      openLightbox(images, panel.querySelector('h3').textContent, index);
+    });
+  });
+
   // ===== SCROLLSPY (Nav activo) =====
   const navLinks = Array.from(document.querySelectorAll('.nav a[href^="#"]'));
   const mobileLinks = Array.from(document.querySelectorAll('#mobileNav a[href^="#"]'));
@@ -465,7 +510,7 @@
     prefillBtn.addEventListener("click", () => {
       const subject = document.getElementById("cfSubject");
       const msg = document.getElementById("cfMsg");
-      if (subject && !subject.value) subject.value = "Oportunidad / Residencia";
+      if (subject && !subject.value) subject.value = "Oportunidad profesional / Proyecto";
       if (msg && !msg.value) {
         msg.value =
 `Hola Yoshio,
